@@ -38,7 +38,60 @@
     </script>
 
     <style>
-        /* Estilos base y respaldo visual en tono borgoña, carbón y champán */
+        /* Estilo directo, limpio y centrado para escritorio y celular */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        html, body {
+            margin: 0 auto;
+            padding: 0;
+            width: 100%;
+            background-color: #160E12;
+            color: #F8F3EE;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Resplandor ambiental sutil y dinámico de fondo */
+        .ambient-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 18% 15%, rgba(136, 38, 63, 0.22), transparent 45%),
+                radial-gradient(circle at 82% 25%, rgba(212, 175, 122, 0.11), transparent 42%),
+                radial-gradient(circle at 50% 85%, rgba(110, 30, 50, 0.2), transparent 50%);
+            animation: ambientBreath 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes ambientBreath {
+            0% { opacity: 0.72; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.04); }
+        }
+
+        /* Polvo dorado flotante suave */
+        .floating-mote {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            color: rgba(212, 175, 122, 0.28);
+            animation: floatDrift linear infinite;
+        }
+
+        @keyframes floatDrift {
+            0% { transform: translateY(105vh) translateX(0px) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.65; }
+            85% { opacity: 0.55; }
+            100% { transform: translateY(-10vh) translateX(18px) rotate(160deg); opacity: 0; }
+        }
+
         .font-editorial { font-family: 'Cormorant Garamond', serif; }
         .font-serif { font-family: 'Playfair Display', serif; }
         .font-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -52,22 +105,104 @@
         .text-mutedRose { color: #C9A8B0; }
         .border-champagne { border-color: #D4AF7A; }
 
-        body {
-            background-color: #160E12;
-            color: #F8F3EE;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
+        /* Contenedor principal centrado */
+        .page-wrap {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            padding-left: 16px;
+            padding-right: 16px;
         }
 
-        /* Resplandor ambiental sutil en el fondo */
-        .ambient-glow-bg {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
+        /* Tarjeta estética refinada con elevación suave */
+        .card-box {
+            width: 100%;
+            margin: 0 auto;
+            background: linear-gradient(165deg, rgba(38, 22, 30, 0.92), rgba(24, 14, 19, 0.95));
+            border: 1px solid rgba(212, 175, 122, 0.24);
+            border-radius: 26px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(212, 175, 122, 0.14);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .card-box:hover {
+            border-color: rgba(212, 175, 122, 0.38);
+            box-shadow: 0 24px 52px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(212, 175, 122, 0.22);
+        }
+
+        /* Botones táctiles con respuesta elástica */
+        button, a.btn-pill {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+        button:active, a.btn-pill:active {
+            transform: scale(0.965);
+        }
+
+        @keyframes fadeSlideIn {
+            0% { opacity: 0; transform: translateY(10px) scale(0.99); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .fade-in-panel {
+            animation: fadeSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Indicador deslizante suave en la barra de 3 pestañas */
+        .tab-thumb {
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            left: 6px;
+            width: calc((100% - 12px) / 3);
+            border-radius: 16px;
+            background: linear-gradient(135deg, #7A2138, #5A1628);
+            border: 1px solid rgba(212, 175, 122, 0.35);
+            box-shadow: 0 6px 18px rgba(110, 30, 50, 0.45);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
             z-index: 0;
-            background:
-                radial-gradient(circle at 50% 10%, rgba(110, 30, 50, 0.28) 0%, transparent 55%),
-                radial-gradient(circle at 80% 75%, rgba(212, 175, 122, 0.07) 0%, transparent 45%);
+        }
+
+        /* Tarjetas de memoria con efecto de giro 3D */
+        .memory-card {
+            perspective: 950px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .memory-card:hover .memory-front {
+            border-color: rgba(212, 175, 122, 0.55);
+        }
+
+        .font-editorial { font-family: 'Cormorant Garamond', serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .bg-obsidian { background-color: #160E12; }
+        .bg-velvet { background-color: #22141B; }
+        .bg-burgundy { background-color: #6E1E32; }
+        .bg-wine { background-color: #88263F; }
+        .bg-champagne { background-color: #D4AF7A; }
+        .text-champagne { color: #D4AF7A; }
+        .text-ivory { color: #F8F3EE; }
+        .text-mutedRose { color: #C9A8B0; }
+        .border-champagne { border-color: #D4AF7A; }
+
+        /* Contenedor principal centrado */
+        .page-wrap {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        /* Tarjeta estética centrada */
+        .card-box {
+            width: 100%;
+            margin: 0 auto;
+            background-color: #22141B;
+            border: 1px solid rgba(212, 175, 122, 0.22);
+            border-radius: 24px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
         }
 
         @keyframes fadeSlideIn {
@@ -100,7 +235,7 @@
             width: 100%;
             height: 100%;
             backface-visibility: hidden;
-            border-radius: 0.875rem;
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -120,12 +255,19 @@
             0% { transform: translateY(-15px) rotate(0deg); opacity: 1; }
             100% { transform: translateY(90vh) rotate(320deg); opacity: 0; }
         }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.045); }
+        }
+        .seal-pulse {
+            animation: gentlePulse 3s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="font-sans antialiased relative selection:bg-burgundy selection:text-ivory pb-24 sm:pb-12">
-
-    <!-- Fondo ambiental -->
-    <div class="ambient-glow-bg" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div id="floatingMotesLayer" aria-hidden="true"></div>
 
     <!-- Notificación Toast Flotante -->
     <div id="toastNotification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-3 w-[88%] max-w-xs">
@@ -136,8 +278,8 @@
     </div>
 
     <!-- Cabecera superior A & D | EDICIÓN ÍNTIMA -->
-    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-lg border-b border-champagne/15">
-        <div class="max-w-3xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+    <header class="sticky top-0 z-40 w-full bg-obsidian/85 backdrop-blur-md border-b border-champagne/15">
+        <div class="page-wrap py-4 flex items-center justify-between">
             <a href="#inicio" class="font-editorial text-2xl sm:text-3xl text-champagne font-semibold tracking-[0.14em]">
                 A <span class="text-champagne/65 font-light mx-1">&amp;</span> D
             </a>
@@ -148,7 +290,7 @@
     </header>
 
     <!-- Barra inferior fija para celular -->
-    <nav class="sm:hidden fixed bottom-3 left-4 right-4 z-40 bg-velvet/95 backdrop-blur-xl border border-champagne/25 rounded-2xl shadow-2xl px-2 py-2 flex items-center justify-around">
+    <nav class="sm:hidden fixed bottom-3 left-4 right-4 z-40 bg-velvet/95 border border-champagne/25 rounded-2xl shadow-2xl px-2 py-2 flex items-center justify-around">
         <a href="#inicio" class="flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] font-medium text-mutedRose hover:text-ivory">
             <span>✦</span>
             <span>Inicio</span>
@@ -167,39 +309,39 @@
         </a>
     </nav>
 
-    <!-- PORTADA PRINCIPAL -->
-    <section id="inicio" class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 pt-10 pb-12 text-center">
-        <div class="bg-velvet/75 border border-champagne/20 rounded-3xl px-6 py-10 sm:px-12 sm:py-12 shadow-2xl space-y-5">
-            <p class="text-[11px] uppercase tracking-[0.26em] text-champagne font-semibold">
+    <!-- PORTADA PRINCIPAL CENTRADA -->
+    <section id="inicio" class="page-wrap pt-8 pb-10">
+        <div class="card-box p-7 sm:p-10 space-y-4 fade-in-panel">
+            <p class="text-[11px] uppercase tracking-[0.28em] text-champagne font-semibold">
                 ALEJO MUÑOZ &amp; DIANA
             </p>
-            <h1 class="font-editorial text-4xl sm:text-6xl font-semibold text-ivory tracking-tight leading-tight">
+            <h1 class="font-editorial text-3xl sm:text-5xl font-semibold text-ivory leading-tight">
                 Una Historia para Disfrutar Juntos
             </h1>
-            <p class="text-sm sm:text-base text-mutedRose max-w-xl mx-auto leading-relaxed">
+            <p class="text-sm sm:text-base text-mutedRose max-w-md mx-auto leading-relaxed">
                 Dedicatorias, una carta abierta con calma y dinámicas diseñadas para compartir desde el teléfono o el computador.
             </p>
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <a href="#juegos" class="w-full sm:w-auto px-7 py-3 rounded-full bg-burgundy hover:bg-wine text-ivory text-sm font-semibold shadow-lg active:scale-95 transition">
+                <a href="#juegos" class="btn-pill w-full sm:w-auto px-7 py-3 rounded-full bg-burgundy hover:bg-wine text-ivory text-sm font-semibold shadow-lg border border-champagne/25">
                     Ir a los juegos
                 </a>
-                <a href="#frases" class="w-full sm:w-auto px-7 py-3 rounded-full bg-obsidian/80 hover:bg-obsidian text-champagne border border-champagne/30 text-sm font-medium active:scale-95 transition">
+                <a href="#frases" class="btn-pill w-full sm:w-auto px-7 py-3 rounded-full bg-obsidian/80 hover:bg-[#1E1319] text-champagne border border-champagne/30 text-sm font-medium">
                     Leer dedicatorias
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 space-y-16">
+    <!-- CONTENIDO PRINCIPAL CENTRADO -->
+    <main class="page-wrap space-y-12">
 
-        <!-- SECCIÓN DE JUEGOS (ESTILO DE LA CAPTURA) -->
+        <!-- SECCIÓN DE JUEGOS -->
         <section id="juegos" class="scroll-mt-20 space-y-6">
-            <div class="text-center space-y-2">
+            <div class="space-y-1.5">
                 <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-champagne font-semibold">
                     COMPLICIDAD Y AZAR
                 </p>
-                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory tracking-tight">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">
                     Momentos para Compartir
                 </h2>
                 <p class="text-xs sm:text-sm text-mutedRose max-w-md mx-auto">
@@ -208,47 +350,48 @@
             </div>
 
             <!-- Barra de 3 pestañas: 1. Velada | 2. Destellos | 3. Afinidad -->
-            <div class="max-w-2xl mx-auto bg-velvet/90 border border-champagne/15 rounded-2xl p-1.5 grid grid-cols-3 gap-1.5 shadow-lg">
-                <button type="button" data-tab="velada" class="game-tab py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition bg-burgundy text-ivory shadow">
+            <div class="card-box relative p-1.5 grid grid-cols-3 gap-1.5">
+                <div id="tabThumb" class="tab-thumb" aria-hidden="true"></div>
+                <button type="button" data-tab="velada" data-index="0" class="game-tab relative z-10 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-ivory">
                     1. Velada
                 </button>
-                <button type="button" data-tab="destellos" class="game-tab py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-medium transition text-mutedRose hover:text-ivory">
+                <button type="button" data-tab="destellos" data-index="1" class="game-tab relative z-10 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-medium text-mutedRose hover:text-ivory">
                     2. Destellos
                 </button>
-                <button type="button" data-tab="afinidad" class="game-tab py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-medium transition text-mutedRose hover:text-ivory">
+                <button type="button" data-tab="afinidad" data-index="2" class="game-tab relative z-10 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-medium text-mutedRose hover:text-ivory">
                     3. Afinidad
                 </button>
             </div>
 
             <!-- PANEL 1: VELADA (RULETA DE NUESTRA PRÓXIMA CITA) -->
-            <div id="panel-velada" class="game-panel fade-in-panel max-w-2xl mx-auto bg-velvet/85 border border-champagne/15 rounded-3xl p-6 sm:p-10 text-center shadow-2xl">
-                <h3 class="font-serif text-2xl sm:text-4xl font-bold text-ivory">
+            <div id="panel-velada" class="game-panel fade-in-panel card-box p-6 sm:p-9">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">
                     Ruleta de Nuestra Próxima Cita
                 </h3>
                 <p class="text-xs sm:text-sm text-mutedRose mt-1.5 mb-6">
                     Toca el botón para que el azar elija nuestro próximo plan.
                 </p>
 
-                <div class="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto my-2 flex items-center justify-center">
-                    <div class="absolute -top-3 z-20 text-champagne text-2xl drop-shadow" aria-hidden="true">▼</div>
-                    <canvas id="wheelCanvas" width="340" height="340" class="w-full h-full rounded-full shadow-2xl border-2 border-champagne/50"></canvas>
+                <div class="relative w-60 h-60 sm:w-72 sm:h-72 mx-auto my-2 flex items-center justify-center">
+                    <div class="absolute -top-3 z-20 text-champagne text-2xl" aria-hidden="true">▼</div>
+                    <canvas id="wheelCanvas" width="320" height="320" class="w-full h-full rounded-full shadow-2xl border-2 border-champagne/50 mx-auto"></canvas>
                 </div>
 
                 <div class="mt-7">
-                    <button id="spinWheelBtn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-burgundy hover:bg-wine text-ivory text-sm font-semibold shadow-lg active:scale-95 transition">
+                    <button id="spinWheelBtn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-burgundy hover:bg-wine text-ivory text-sm font-semibold shadow-lg transition">
                         Girar ruleta ✨
                     </button>
                 </div>
 
-                <div id="wheelResultBox" class="hidden mt-6 p-4 rounded-2xl bg-obsidian/90 border border-champagne/40 fade-in-panel">
+                <div id="wheelResultBox" class="hidden mt-6 p-4 rounded-2xl bg-obsidian border border-champagne/40 fade-in-panel">
                     <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne">Plan elegido para Alejo &amp; Diana</p>
                     <p id="wheelResultText" class="font-editorial italic text-2xl font-semibold text-ivory mt-1"></p>
                 </div>
             </div>
 
             <!-- PANEL 2: DESTELLOS (ATRAPA LOS DESTELLOS) -->
-            <div id="panel-destellos" class="game-panel hidden fade-in-panel max-w-2xl mx-auto bg-velvet/85 border border-champagne/15 rounded-3xl p-6 sm:p-8 shadow-2xl">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div id="panel-destellos" class="game-panel hidden fade-in-panel card-box p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4 text-left">
                     <div>
                         <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">Atrapa los Destellos</h3>
                         <p class="text-xs sm:text-sm text-mutedRose">Mueve el cursor o desliza el dedo para recoger destellos.</p>
@@ -269,7 +412,7 @@
                     </div>
                 </div>
 
-                <div id="catchBonusBanner" class="hidden mt-4 p-4 rounded-2xl bg-obsidian/95 border border-champagne/50 text-center fade-in-panel">
+                <div id="catchBonusBanner" class="hidden mt-4 p-4 rounded-2xl bg-obsidian border border-champagne/50 fade-in-panel">
                     <p class="font-editorial italic text-2xl text-champagne">¡Meta alcanzada, Alejo &amp; Diana!</p>
                     <p class="text-xs sm:text-sm text-ivory/90 mt-1">
                         “Cada destello que atrapamos juntos es un instante que vale la pena guardar.”
@@ -278,8 +421,8 @@
             </div>
 
             <!-- PANEL 3: AFINIDAD (MEMORIA) -->
-            <div id="panel-afinidad" class="game-panel hidden fade-in-panel max-w-2xl mx-auto bg-velvet/85 border border-champagne/15 rounded-3xl p-6 sm:p-8 shadow-2xl">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div id="panel-afinidad" class="game-panel hidden fade-in-panel card-box p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 text-left">
                     <div>
                         <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">Memoria de Afinidad</h3>
                         <p class="text-xs sm:text-sm text-mutedRose">Encuentra las 6 parejas simbólicas.</p>
@@ -296,7 +439,7 @@
 
                 <div id="memoryGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
 
-                <div id="memoryWinBanner" class="hidden mt-5 p-4 rounded-2xl bg-obsidian/95 border border-champagne/50 text-center fade-in-panel">
+                <div id="memoryWinBanner" class="hidden mt-5 p-4 rounded-2xl bg-obsidian border border-champagne/50 fade-in-panel">
                     <p class="font-editorial italic text-2xl text-champagne">¡Conexión completada, Alejo &amp; Diana!</p>
                     <p class="text-xs sm:text-sm text-ivory/90 mt-1">
                         Encontraron todas las parejas en <strong id="finalMovesText" class="text-champagne">0</strong> turnos.
@@ -306,28 +449,28 @@
         </section>
 
         <!-- DEDICATORIAS -->
-        <section id="frases" class="scroll-mt-20">
-            <div class="text-center mb-6 space-y-1">
+        <section id="frases" class="scroll-mt-20 space-y-5">
+            <div class="space-y-1">
                 <p class="text-[11px] uppercase tracking-[0.26em] text-champagne font-semibold">DEDICATORIAS</p>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Palabras para Diana</h2>
             </div>
 
-            <div class="bg-velvet/85 border border-champagne/20 rounded-3xl p-6 sm:p-10 text-center shadow-2xl">
+            <div class="card-box p-6 sm:p-9">
                 <span id="quoteCounter" class="text-[11px] uppercase tracking-[0.22em] text-champagne/80 font-semibold">
                     01 / 10
                 </span>
 
-                <div class="min-h-[130px] flex items-center justify-center my-4 px-2">
+                <div class="min-h-[115px] flex items-center justify-center my-4 px-2">
                     <p id="quoteDisplay" class="font-editorial italic text-2xl sm:text-3xl text-ivory leading-snug fade-in-panel">
                         “Diana, contigo entendí que el amor maduro no busca prisa, sino elegirnos con calma y certeza cada día.”
                     </p>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    <button id="nextQuoteBtn" type="button" class="px-6 py-3 rounded-full bg-burgundy hover:bg-wine text-ivory text-sm font-semibold shadow active:scale-95 transition">
+                    <button id="nextQuoteBtn" type="button" class="px-6 py-3 rounded-full bg-burgundy hover:bg-wine text-ivory text-sm font-semibold shadow transition">
                         Siguiente frase ✨
                     </button>
-                    <button id="copyQuoteBtn" type="button" class="px-5 py-3 rounded-full bg-obsidian hover:bg-[#1E1319] text-champagne border border-champagne/25 text-sm font-medium active:scale-95 transition">
+                    <button id="copyQuoteBtn" type="button" class="px-5 py-3 rounded-full bg-obsidian hover:bg-[#1E1319] text-champagne border border-champagne/25 text-sm font-medium transition">
                         Copiar frase
                     </button>
                 </div>
@@ -335,25 +478,25 @@
         </section>
 
         <!-- CARTA DESPLEGABLE -->
-        <section id="carta" class="scroll-mt-20">
-            <div class="text-center mb-6 space-y-1">
+        <section id="carta" class="scroll-mt-20 space-y-5">
+            <div class="space-y-1">
                 <p class="text-[11px] uppercase tracking-[0.26em] text-champagne font-semibold">CARTA ÍNTIMA</p>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Para Ti, Diana</h2>
             </div>
 
-            <div id="envelopeClosed" class="cursor-pointer bg-gradient-to-br from-velvet to-obsidian border border-champagne/25 hover:border-champagne/50 rounded-3xl p-8 sm:p-11 text-center shadow-2xl active:scale-[0.99] transition">
+            <div id="envelopeClosed" class="card-box cursor-pointer hover:border-champagne/50 p-8 sm:p-10">
                 <div class="flex flex-col items-center space-y-4">
-                    <div class="w-14 h-14 rounded-full bg-burgundy text-champagne flex items-center justify-center font-editorial text-lg font-bold border border-champagne/50 shadow-lg">
+                    <div class="seal-pulse w-14 h-14 rounded-full bg-gradient-to-br from-wine to-burgundy text-champagne flex items-center justify-center font-editorial text-lg font-bold border border-champagne/60 shadow-lg">
                         A&amp;D
                     </div>
                     <p class="font-editorial italic text-3xl text-ivory">De Alejo Muñoz para Diana</p>
-                    <span class="inline-block text-xs uppercase tracking-[0.2em] font-semibold text-champagne bg-obsidian/90 border border-champagne/30 px-5 py-2 rounded-full">
+                    <span class="inline-block text-xs uppercase tracking-[0.2em] font-semibold text-champagne bg-obsidian/90 border border-champagne/35 px-5 py-2 rounded-full">
                         Toca para abrir la carta
                     </span>
                 </div>
             </div>
 
-            <div id="letterOpened" class="hidden bg-[#F8F3EE] text-[#1D1418] rounded-3xl p-6 sm:p-10 shadow-2xl border border-champagne/50 fade-in-panel">
+            <div id="letterOpened" class="hidden w-full bg-[#F8F3EE] text-[#1D1418] rounded-3xl p-6 sm:p-9 shadow-2xl border border-champagne/50 fade-in-panel text-left">
                 <div class="flex items-center justify-between border-b border-[#1D1418]/15 pb-4 mb-5">
                     <span class="font-editorial italic text-2xl sm:text-3xl text-burgundy font-semibold">Querida Diana,</span>
                     <button id="closeLetterBtn" type="button" class="text-xs font-semibold text-ivory bg-burgundy hover:bg-wine px-3.5 py-1.5 rounded-full">
@@ -385,7 +528,7 @@
     </main>
 
     <!-- PIE DE PÁGINA -->
-    <footer class="relative z-10 mt-16 border-t border-champagne/15 py-8 px-4 text-center">
+    <footer class="w-full mt-12 border-t border-champagne/15 py-8 px-4">
         <p class="font-editorial italic text-2xl text-champagne">Alejo Muñoz &amp; Diana</p>
         <p class="text-xs text-mutedRose mt-1">Edición íntima • Hecho con cariño</p>
     </footer>
@@ -394,6 +537,20 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             try {
+                /* Partículas sutiles flotantes para dar movimiento elegante */
+                const motesLayer = document.getElementById('floatingMotesLayer');
+                const moteSymbols = ['✦', '✧', '·'];
+                for (let i = 0; i < 12; i++) {
+                    const mote = document.createElement('span');
+                    mote.className = 'floating-mote';
+                    mote.textContent = moteSymbols[i % moteSymbols.length];
+                    mote.style.left = `${6 + (i * 8) % 88}vw`;
+                    mote.style.fontSize = `${10 + (i % 3) * 4}px`;
+                    mote.style.animationDuration = `${14 + (i % 5) * 3}s`;
+                    mote.style.animationDelay = `${-(i * 1.7)}s`;
+                    motesLayer.appendChild(mote);
+                }
+
                 /* 0. NOTIFICACIÓN TOAST Y DESTELLOS */
                 const toastEl = document.getElementById('toastNotification');
                 const toastText = document.getElementById('toastText');
@@ -430,14 +587,17 @@
                 /* 1. PESTAÑAS (1. VELADA | 2. DESTELLOS | 3. AFINIDAD) */
                 const tabs = document.querySelectorAll('.game-tab');
                 const panels = document.querySelectorAll('.game-panel');
+                const tabThumb = document.getElementById('tabThumb');
                 let catchInterval = null;
 
                 function setActiveTab(tabName) {
                     tabs.forEach(btn => {
                         const isActive = btn.dataset.tab === tabName;
-                        btn.classList.toggle('bg-burgundy', isActive);
+                        if (isActive && tabThumb) {
+                            const idx = Number(btn.dataset.index || 0);
+                            tabThumb.style.transform = `translateX(calc(${idx * 100}% + ${idx * 6}px))`;
+                        }
                         btn.classList.toggle('text-ivory', isActive);
-                        btn.classList.toggle('shadow', isActive);
                         btn.classList.toggle('font-semibold', isActive);
                         btn.classList.toggle('text-mutedRose', !isActive);
                         btn.classList.toggle('font-medium', !isActive);
