@@ -1,14 +1,18 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Alejo M & Diana | Nuestra Historia</title>
+    <title>Alejo M &amp; Diana | Nuestra Historia</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+    <!-- Tipografías editoriales y modernas -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <script>
+        // Configura los colores y fuentes editoriales de la edición íntima
         if (typeof tailwind !== 'undefined') {
             tailwind.config = {
                 theme: {
@@ -19,14 +23,13 @@
                             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                         },
                         colors: {
-                            obsidian: '#070E1E',
-                            velvet: '#0D1933',
-                            burgundy: '#162952',
-                            wine: '#213B73',
-                            champagne: '#E6C27A',
-                            champagneLight: '#F7E5B8',
-                            ivory: '#FFFDF7',
-                            mutedRose: '#B8C6E0'
+                            obsidian: '#160E12',
+                            velvet: '#22141B',
+                            burgundy: '#6E1E32',
+                            wine: '#88263F',
+                            champagne: '#D4AF7A',
+                            ivory: '#F8F3EE',
+                            mutedRose: '#C9A8B0'
                         }
                     }
                 }
@@ -35,88 +38,47 @@
     </script>
 
     <style>
-        /* Respaldo de fuentes y paleta Azul Noche y Dorado */
+        /* Estilos base y respaldo visual en tono borgoña, carbón y champán */
         .font-editorial { font-family: 'Cormorant Garamond', serif; }
         .font-serif { font-family: 'Playfair Display', serif; }
         .font-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .bg-obsidian { background-color: #070E1E; }
-        .bg-velvet { background-color: #0D1933; }
-        .bg-burgundy { background-color: #162952; }
-        .bg-wine { background-color: #213B73; }
-        .bg-champagne { background-color: #E6C27A; }
-        .text-champagne { color: #E6C27A; }
-        .text-champagneLight { color: #F7E5B8; }
-        .text-mutedRose { color: #B8C6E0; }
-        .border-champagne { border-color: #E6C27A; }
+        .bg-obsidian { background-color: #160E12; }
+        .bg-velvet { background-color: #22141B; }
+        .bg-burgundy { background-color: #6E1E32; }
+        .bg-wine { background-color: #88263F; }
+        .bg-champagne { background-color: #D4AF7A; }
+        .text-champagne { color: #D4AF7A; }
+        .text-ivory { color: #F8F3EE; }
+        .text-mutedRose { color: #C9A8B0; }
+        .border-champagne { border-color: #D4AF7A; }
 
         body {
-            background: radial-gradient(circle at 50% 0%, #102042 0%, #070E1E 60%, #040812 100%);
-            color: #F7E5B8;
+            background-color: #160E12;
+            color: #F8F3EE;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Marcos ornamentales dorados limpios */
-        .ornate-gold-frame {
-            position: relative;
-            border: 1.5px solid rgba(230, 194, 122, 0.55);
-            box-shadow: 0 14px 36px rgba(2, 6, 18, 0.7), inset 0 0 0 4px rgba(7, 14, 30, 0.6), inset 0 0 0 5px rgba(230, 194, 122, 0.2);
-        }
-        .ornate-gold-frame::before,
-        .ornate-gold-frame::after {
-            content: '❖';
-            position: absolute;
-            color: #E6C27A;
-            font-size: 12px;
-            line-height: 1;
-            pointer-events: none;
-            opacity: 0.8;
-        }
-        .ornate-gold-frame::before { top: 10px; left: 12px; }
-        .ornate-gold-frame::after { bottom: 10px; right: 12px; }
-
-        /* Fondo azul noche con figuras románticas sutiles */
+        /* Resplandor ambiental sutil en el fondo */
         .ambient-glow-bg {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 0;
-            overflow: hidden;
-        }
-
-        .floating-love-item {
-            position: absolute;
-            bottom: -40px;
-            user-select: none;
-            filter: drop-shadow(0 0 6px rgba(230, 194, 122, 0.4));
-            animation: floatLoveUp linear infinite;
-        }
-
-        @keyframes floatLoveUp {
-            0% { transform: translateY(0) scale(0.85); opacity: 0; }
-            20% { opacity: 0.4; }
-            80% { opacity: 0.35; }
-            100% { transform: translateY(-108vh) scale(1.05); opacity: 0; }
-        }
-
-        @keyframes softPulse {
-            0%, 100% { opacity: 0.85; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.06); }
-        }
-        .animate-softPulse {
-            animation: softPulse 3s infinite ease-in-out;
-            display: inline-block;
+            background:
+                radial-gradient(circle at 50% 10%, rgba(110, 30, 50, 0.28) 0%, transparent 55%),
+                radial-gradient(circle at 80% 75%, rgba(212, 175, 122, 0.07) 0%, transparent 45%);
         }
 
         @keyframes fadeSlideIn {
             0% { opacity: 0; transform: translateY(8px); }
             100% { opacity: 1; transform: translateY(0); }
         }
-        .quote-animate {
-            animation: fadeSlideIn 0.45s ease-out forwards;
+        .fade-in-panel {
+            animation: fadeSlideIn 0.35s ease-out forwards;
         }
 
-        /* Cartas de Memoria (Flip 3D) */
+        /* Tarjetas de memoria con efecto de giro 3D */
         .memory-card {
             perspective: 900px;
             cursor: pointer;
@@ -160,221 +122,263 @@
         }
     </style>
 </head>
-<body class="font-sans antialiased relative selection:bg-burgundy selection:text-champagneLight pb-24 sm:pb-12">
+<body class="font-sans antialiased relative selection:bg-burgundy selection:text-ivory pb-24 sm:pb-12">
 
-    <!-- Fondo ambiental nocturno -->
-    <div id="ambientBg" class="ambient-glow-bg" aria-hidden="true"></div>
+    <!-- Fondo ambiental -->
+    <div class="ambient-glow-bg" aria-hidden="true"></div>
 
     <!-- Notificación Toast Flotante -->
     <div id="toastNotification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-3 w-[88%] max-w-xs">
-        <div class="bg-velvet/95 text-champagneLight px-4 py-3 rounded-2xl shadow-2xl border border-champagne/50 flex items-center justify-center gap-2 text-xs sm:text-sm font-medium backdrop-blur-md">
+        <div class="bg-velvet text-ivory px-4 py-3 rounded-2xl shadow-2xl border border-champagne/40 flex items-center justify-center gap-2 text-xs sm:text-sm font-medium backdrop-blur-md">
             <span id="toastIcon" class="text-champagne">✦</span>
             <span id="toastText">Mensaje copiado</span>
         </div>
     </div>
 
-    <!-- Cabecera Limpia -->
-    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-lg border-b border-champagne/25">
-        <div class="max-w-2xl mx-auto px-5 py-3.5 flex items-center justify-between">
-            <a href="#inicio" class="font-editorial text-2xl sm:text-3xl text-champagne font-semibold tracking-wider">
-                A <span class="text-champagneLight/60 font-light">&amp;</span> D
+    <!-- Cabecera superior A & D | EDICIÓN ÍNTIMA -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-lg border-b border-champagne/15">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+            <a href="#inicio" class="font-editorial text-2xl sm:text-3xl text-champagne font-semibold tracking-[0.14em]">
+                A <span class="text-champagne/65 font-light mx-1">&amp;</span> D
             </a>
-            <span class="text-[11px] uppercase tracking-[0.22em] text-champagne/85 font-medium">
-                Alejo &amp; Diana
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-mutedRose font-medium">
+                EDICIÓN ÍNTIMA
             </span>
         </div>
     </header>
 
-    <!-- Barra Inferior Fija en Celular -->
-    <nav class="sm:hidden fixed bottom-3 left-4 right-4 z-40 bg-velvet/95 backdrop-blur-xl border border-champagne/35 rounded-2xl shadow-2xl px-2 py-2 flex items-center justify-around">
-        <a href="#inicio" class="flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium text-champagneLight/80 hover:text-champagne">
-            <span class="text-sm">✦</span>
+    <!-- Barra inferior fija para celular -->
+    <nav class="sm:hidden fixed bottom-3 left-4 right-4 z-40 bg-velvet/95 backdrop-blur-xl border border-champagne/25 rounded-2xl shadow-2xl px-2 py-2 flex items-center justify-around">
+        <a href="#inicio" class="flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] font-medium text-mutedRose hover:text-ivory">
+            <span>✦</span>
             <span>Inicio</span>
         </a>
-        <a href="#frases" class="flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium text-champagneLight/80 hover:text-champagne">
-            <span class="text-sm">❝</span>
+        <a href="#frases" class="flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] font-medium text-mutedRose hover:text-ivory">
+            <span>❝</span>
             <span>Frases</span>
         </a>
-        <a href="#carta" class="flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium text-champagneLight/80 hover:text-champagne">
-            <span class="text-sm">✉</span>
+        <a href="#carta" class="flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] font-medium text-mutedRose hover:text-ivory">
+            <span>✉</span>
             <span>Carta</span>
         </a>
-        <a href="#juegos" class="flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-semibold text-champagne bg-burgundy/60 rounded-xl">
-            <span class="text-sm">❖</span>
+        <a href="#juegos" class="flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] font-semibold text-ivory bg-burgundy rounded-xl">
+            <span>❖</span>
             <span>Juegos</span>
         </a>
     </nav>
 
-    <!-- 1. PORTADA LIMPIA Y ELEGANTE -->
-    <section id="inicio" class="relative z-10 min-h-[68vh] flex flex-col items-center justify-center text-center px-5 py-10">
-        <div class="w-full max-w-xl mx-auto space-y-6 ornate-gold-frame bg-velvet/75 backdrop-blur-md rounded-3xl px-6 py-11 sm:px-12 sm:py-14">
-            <p class="text-[11px] font-medium text-champagne tracking-[0.26em] uppercase">
-                Nuestra Historia
+    <!-- PORTADA PRINCIPAL -->
+    <section id="inicio" class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 pt-10 pb-12 text-center">
+        <div class="bg-velvet/75 border border-champagne/20 rounded-3xl px-6 py-10 sm:px-12 sm:py-12 shadow-2xl space-y-5">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-champagne font-semibold">
+                ALEJO MUÑOZ &amp; DIANA
             </p>
-
-            <h1 class="font-editorial text-5xl sm:text-6xl font-semibold text-champagneLight tracking-tight leading-tight">
-                Alejo Muñoz
-                <span class="block font-serif italic font-normal text-3xl text-champagne my-1 animate-softPulse">&amp;</span>
-                Diana
+            <h1 class="font-editorial text-4xl sm:text-6xl font-semibold text-ivory tracking-tight leading-tight">
+                Una Historia para Disfrutar Juntos
             </h1>
-
-            <p class="font-editorial italic text-xl sm:text-2xl text-champagne max-w-md mx-auto leading-relaxed">
-                “Hay encuentros que iluminan la noche como el oro y transforman la forma en que miramos la vida.”
+            <p class="text-sm sm:text-base text-mutedRose max-w-xl mx-auto leading-relaxed">
+                Dedicatorias, una carta abierta con calma y dinámicas diseñadas para compartir desde el teléfono o el computador.
             </p>
-
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <a href="#frases" class="w-full sm:w-auto px-7 py-3 rounded-full bg-burgundy hover:bg-wine text-champagneLight text-sm font-semibold border border-champagne/50 shadow-lg active:scale-95 transition">
-                    Leer dedicatorias
+                <a href="#juegos" class="w-full sm:w-auto px-7 py-3 rounded-full bg-burgundy hover:bg-wine text-ivory text-sm font-semibold shadow-lg active:scale-95 transition">
+                    Ir a los juegos
                 </a>
-                <a href="#juegos" class="w-full sm:w-auto px-7 py-3 rounded-full bg-obsidian/80 text-champagne border border-champagne/45 hover:bg-burgundy/40 text-sm font-semibold active:scale-95 transition">
-                    Jugar juntos
+                <a href="#frases" class="w-full sm:w-auto px-7 py-3 rounded-full bg-obsidian/80 hover:bg-obsidian text-champagne border border-champagne/30 text-sm font-medium active:scale-95 transition">
+                    Leer dedicatorias
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- CONTENIDO PRINCIPAL ESPACIADO Y DESPEJADO -->
-    <main class="relative z-10 max-w-xl mx-auto px-5 space-y-16 sm:space-y-24">
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 space-y-16">
 
-        <!-- 2. DEDICATORIAS SIMPLIFICADAS -->
-        <section id="frases" class="scroll-mt-20">
-            <div class="text-center mb-6 space-y-1">
-                <span class="text-[10px] font-semibold uppercase tracking-[0.25em] text-champagne">Palabras para ti</span>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-champagneLight">Lo que significas, Diana</h2>
+        <!-- SECCIÓN DE JUEGOS (ESTILO DE LA CAPTURA) -->
+        <section id="juegos" class="scroll-mt-20 space-y-6">
+            <div class="text-center space-y-2">
+                <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-champagne font-semibold">
+                    COMPLICIDAD Y AZAR
+                </p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory tracking-tight">
+                    Momentos para Compartir
+                </h2>
+                <p class="text-xs sm:text-sm text-mutedRose max-w-md mx-auto">
+                    Tres dinámicas diseñadas para disfrutar juntos desde el teléfono.
+                </p>
             </div>
 
-            <div class="ornate-gold-frame bg-velvet/90 backdrop-blur-md rounded-3xl p-6 sm:p-9 text-center">
-                <span id="quoteCounter" class="text-[10px] uppercase tracking-[0.22em] text-champagne/80 font-semibold">
-                    01 / 10
-                </span>
+            <!-- Barra de 3 pestañas: 1. Velada | 2. Destellos | 3. Afinidad -->
+            <div class="max-w-2xl mx-auto bg-velvet/90 border border-champagne/15 rounded-2xl p-1.5 grid grid-cols-3 gap-1.5 shadow-lg">
+                <button type="button" data-tab="velada" class="game-tab py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition bg-burgundy text-ivory shadow">
+                    1. Velada
+                </button>
+                <button type="button" data-tab="destellos" class="game-tab py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-medium transition text-mutedRose hover:text-ivory">
+                    2. Destellos
+                </button>
+                <button type="button" data-tab="afinidad" class="game-tab py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-medium transition text-mutedRose hover:text-ivory">
+                    3. Afinidad
+                </button>
+            </div>
 
-                <div class="min-h-[135px] flex items-center justify-center my-4 px-2">
-                    <p id="quoteDisplay" class="font-editorial italic text-2xl sm:text-[26px] text-champagneLight leading-snug quote-animate">
-                        “Diana, contigo entendí que el amor maduro no busca perfección, sino elegirnos con calma y certeza cada día.”
-                    </p>
+            <!-- PANEL 1: VELADA (RULETA DE NUESTRA PRÓXIMA CITA) -->
+            <div id="panel-velada" class="game-panel fade-in-panel max-w-2xl mx-auto bg-velvet/85 border border-champagne/15 rounded-3xl p-6 sm:p-10 text-center shadow-2xl">
+                <h3 class="font-serif text-2xl sm:text-4xl font-bold text-ivory">
+                    Ruleta de Nuestra Próxima Cita
+                </h3>
+                <p class="text-xs sm:text-sm text-mutedRose mt-1.5 mb-6">
+                    Toca el botón para que el azar elija nuestro próximo plan.
+                </p>
+
+                <div class="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto my-2 flex items-center justify-center">
+                    <div class="absolute -top-3 z-20 text-champagne text-2xl drop-shadow" aria-hidden="true">▼</div>
+                    <canvas id="wheelCanvas" width="340" height="340" class="w-full h-full rounded-full shadow-2xl border-2 border-champagne/50"></canvas>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    <button id="nextQuoteBtn" type="button" class="px-6 py-3 rounded-full bg-burgundy hover:bg-wine text-champagneLight text-sm font-semibold border border-champagne/50 shadow active:scale-95 transition">
-                        Otra frase ✦
-                    </button>
-                    <button id="copyQuoteBtn" type="button" class="px-5 py-3 rounded-full bg-obsidian/85 hover:bg-obsidian text-champagne border border-champagne/35 text-sm font-medium active:scale-95 transition">
-                        Copiar
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. CARTA ÍNTIMA -->
-        <section id="carta" class="scroll-mt-20">
-            <div class="text-center mb-6 space-y-1">
-                <span class="text-[10px] font-semibold uppercase tracking-[0.25em] text-champagne">De puño y letra</span>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-champagneLight">Una Carta para Ti</h2>
-            </div>
-
-            <!-- Sobre cerrado -->
-            <div id="envelopeClosed" class="ornate-gold-frame cursor-pointer bg-gradient-to-br from-velvet to-obsidian rounded-3xl p-8 sm:p-11 text-center active:scale-[0.99] transition">
-                <div class="flex flex-col items-center space-y-4">
-                    <div class="w-14 h-14 rounded-full bg-burgundy text-champagne flex items-center justify-center font-editorial text-lg font-bold border-2 border-champagne shadow-lg">
-                        A&amp;D
-                    </div>
-                    <p class="font-editorial italic text-3xl text-champagneLight">Para Diana</p>
-                    <span class="inline-block text-xs uppercase tracking-[0.2em] font-semibold text-champagne bg-obsidian/80 border border-champagne/40 px-5 py-2 rounded-full">
-                        Toca para abrir
-                    </span>
-                </div>
-            </div>
-
-            <!-- Carta abierta -->
-            <div id="letterOpened" class="hidden ornate-gold-frame bg-gradient-to-b from-[#0E1B36] to-obsidian text-champagneLight rounded-3xl p-6 sm:p-9 quote-animate">
-                <div class="flex items-center justify-between border-b border-champagne/25 pb-3.5 mb-5">
-                    <span class="font-editorial italic text-2xl sm:text-3xl text-champagneLight font-semibold">Querida Diana,</span>
-                    <button id="closeLetterBtn" type="button" class="text-xs font-semibold text-champagne bg-burgundy/70 hover:bg-burgundy px-3.5 py-1.5 rounded-full border border-champagne/40">
-                        Cerrar ✕
+                <div class="mt-7">
+                    <button id="spinWheelBtn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-burgundy hover:bg-wine text-ivory text-sm font-semibold shadow-lg active:scale-95 transition">
+                        Girar ruleta ✨
                     </button>
                 </div>
 
-                <div class="space-y-4 font-editorial text-lg sm:text-xl text-champagneLight/95 leading-relaxed">
-                    <p>
-                        No necesitaba una fecha especial para escribirte estas líneas; me bastó pensar en la tranquilidad y la alegría que encuentro cada vez que compartimos nuestro tiempo.
-                    </p>
-                    <p>
-                        Admiro la mujer que eres, tu manera de ver la vida y la calidez con la que haces que lo cotidiano tenga verdadero valor. Contigo he aprendido que querer bien es acompañar y construir paso a paso.
-                    </p>
-                    <p>
-                        Gracias por estar en mi vida y por ser ese lugar al que siempre quiero volver.
-                    </p>
+                <div id="wheelResultBox" class="hidden mt-6 p-4 rounded-2xl bg-obsidian/90 border border-champagne/40 fade-in-panel">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne">Plan elegido para Alejo &amp; Diana</p>
+                    <p id="wheelResultText" class="font-editorial italic text-2xl font-semibold text-ivory mt-1"></p>
                 </div>
+            </div>
 
-                <div class="mt-7 pt-4 border-t border-champagne/25 flex items-end justify-between">
+            <!-- PANEL 2: DESTELLOS (ATRAPA LOS DESTELLOS) -->
+            <div id="panel-destellos" class="game-panel hidden fade-in-panel max-w-2xl mx-auto bg-velvet/85 border border-champagne/15 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div>
-                        <p class="text-[10px] text-champagne/75 uppercase tracking-[0.2em]">Con todo mi cariño,</p>
-                        <p class="font-editorial italic text-2xl text-champagne font-bold mt-0.5">Alejo Muñoz</p>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">Atrapa los Destellos</h3>
+                        <p class="text-xs sm:text-sm text-mutedRose">Mueve el cursor o desliza el dedo para recoger destellos.</p>
                     </div>
-                    <span class="text-champagne text-lg">✦</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. DOS JUEGOS INTERACTIVOS LIMPIOS Y FUNCIONALES -->
-        <section id="juegos" class="scroll-mt-20 space-y-5">
-            <div class="text-center space-y-1">
-                <span class="text-[10px] font-semibold uppercase tracking-[0.25em] text-champagne">Complicidad</span>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-champagneLight">Juegos para Nosotros</h2>
-            </div>
-
-            <!-- Selector simple de 2 juegos -->
-            <div class="grid grid-cols-2 gap-2 bg-velvet p-1.5 rounded-2xl border border-champagne/35">
-                <button type="button" data-game="wheel" class="game-tab active py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm transition bg-burgundy text-champagneLight border border-champagne/35">
-                    Ruleta de Citas
-                </button>
-                <button type="button" data-game="memory" class="game-tab py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm transition text-champagne/75 hover:text-champagneLight">
-                    Memoria de Amor
-                </button>
-            </div>
-
-            <!-- JUEGO 1: RULETA DE CITAS -->
-            <div id="panel-wheel" class="game-panel ornate-gold-frame bg-velvet/95 rounded-3xl p-6 sm:p-8 text-center">
-                <p class="text-xs sm:text-sm text-champagne/85 mb-5">Gira la ruleta y deja que el destino elija nuestro próximo plan.</p>
-
-                <div class="relative w-64 h-64 sm:w-72 sm:h-72 mx-auto my-2 flex items-center justify-center">
-                    <div class="absolute -top-3 z-20 text-champagne text-2xl" aria-hidden="true">▼</div>
-                    <canvas id="wheelCanvas" width="300" height="300" class="w-full h-full rounded-full shadow-2xl border-2 border-champagne"></canvas>
-                </div>
-
-                <div class="mt-6">
-                    <button id="spinWheelBtn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-burgundy hover:bg-wine text-champagneLight text-sm font-semibold border border-champagne/50 shadow-lg active:scale-95 transition">
-                        Girar ruleta ✦
-                    </button>
-                </div>
-
-                <div id="wheelResultBox" class="hidden mt-5 p-4 rounded-2xl bg-obsidian/90 border border-champagne/50 quote-animate">
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne">Plan elegido</p>
-                    <p id="wheelResultText" class="font-editorial italic text-2xl font-semibold text-champagneLight mt-1"></p>
-                </div>
-            </div>
-
-            <!-- JUEGO 2: MEMORIA DE AFINIDAD -->
-            <div id="panel-memory" class="game-panel hidden ornate-gold-frame bg-velvet/95 rounded-3xl p-6 sm:p-8">
-                <div class="flex items-center justify-between gap-2 mb-5">
-                    <span class="text-xs text-champagne/85">Encuentra las 6 parejas</span>
                     <div class="flex items-center gap-2">
-                        <span class="bg-obsidian px-3 py-1 rounded-full border border-champagne/35 text-xs font-semibold text-champagne">
-                            Turnos: <span id="memoryMoves">0</span>
+                        <span class="bg-obsidian px-3.5 py-1.5 rounded-full border border-champagne/30 text-xs font-semibold text-champagne">
+                            Puntos: <span id="catchScore">0</span>
                         </span>
-                        <button id="resetMemoryBtn" type="button" class="text-xs font-medium bg-burgundy/70 text-champagneLight border border-champagne/40 px-3 py-1 rounded-full active:scale-95 transition">
+                        <button id="restartCatchBtn" type="button" class="text-xs font-medium bg-burgundy/80 hover:bg-burgundy text-ivory px-3.5 py-1.5 rounded-full transition">
                             Reiniciar
                         </button>
                     </div>
                 </div>
 
-                <div id="memoryGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-3"></div>
+                <div id="catchArena" class="relative w-full h-72 sm:h-80 rounded-2xl bg-gradient-to-b from-obsidian to-[#1D1017] border border-champagne/25 overflow-hidden select-none touch-none">
+                    <div id="catchBasket" class="absolute bottom-3 left-1/2 -translate-x-1/2 w-20 h-9 rounded-full bg-burgundy border border-champagne/70 shadow-lg flex items-center justify-center text-xs font-semibold text-champagne tracking-wider pointer-events-none">
+                        A &amp; D
+                    </div>
+                </div>
 
-                <div id="memoryWinBanner" class="hidden mt-5 p-4 rounded-2xl bg-obsidian/90 border border-champagne text-center quote-animate">
-                    <p class="font-editorial italic text-2xl text-champagne">Conexión perfecta, Alejo &amp; Diana</p>
-                    <p class="text-xs text-champagneLight/90 mt-1">
-                        Completado en <strong id="finalMovesText" class="text-champagne">0</strong> turnos.
+                <div id="catchBonusBanner" class="hidden mt-4 p-4 rounded-2xl bg-obsidian/95 border border-champagne/50 text-center fade-in-panel">
+                    <p class="font-editorial italic text-2xl text-champagne">¡Meta alcanzada, Alejo &amp; Diana!</p>
+                    <p class="text-xs sm:text-sm text-ivory/90 mt-1">
+                        “Cada destello que atrapamos juntos es un instante que vale la pena guardar.”
                     </p>
+                </div>
+            </div>
+
+            <!-- PANEL 3: AFINIDAD (MEMORIA) -->
+            <div id="panel-afinidad" class="game-panel hidden fade-in-panel max-w-2xl mx-auto bg-velvet/85 border border-champagne/15 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">Memoria de Afinidad</h3>
+                        <p class="text-xs sm:text-sm text-mutedRose">Encuentra las 6 parejas simbólicas.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-obsidian px-3.5 py-1.5 rounded-full border border-champagne/30 text-xs font-semibold text-champagne">
+                            Turnos: <span id="memoryMoves">0</span>
+                        </span>
+                        <button id="resetMemoryBtn" type="button" class="text-xs font-medium bg-burgundy/80 hover:bg-burgundy text-ivory px-3.5 py-1.5 rounded-full transition">
+                            Reiniciar
+                        </button>
+                    </div>
+                </div>
+
+                <div id="memoryGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+
+                <div id="memoryWinBanner" class="hidden mt-5 p-4 rounded-2xl bg-obsidian/95 border border-champagne/50 text-center fade-in-panel">
+                    <p class="font-editorial italic text-2xl text-champagne">¡Conexión completada, Alejo &amp; Diana!</p>
+                    <p class="text-xs sm:text-sm text-ivory/90 mt-1">
+                        Encontraron todas las parejas en <strong id="finalMovesText" class="text-champagne">0</strong> turnos.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEDICATORIAS -->
+        <section id="frases" class="scroll-mt-20">
+            <div class="text-center mb-6 space-y-1">
+                <p class="text-[11px] uppercase tracking-[0.26em] text-champagne font-semibold">DEDICATORIAS</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Palabras para Diana</h2>
+            </div>
+
+            <div class="bg-velvet/85 border border-champagne/20 rounded-3xl p-6 sm:p-10 text-center shadow-2xl">
+                <span id="quoteCounter" class="text-[11px] uppercase tracking-[0.22em] text-champagne/80 font-semibold">
+                    01 / 10
+                </span>
+
+                <div class="min-h-[130px] flex items-center justify-center my-4 px-2">
+                    <p id="quoteDisplay" class="font-editorial italic text-2xl sm:text-3xl text-ivory leading-snug fade-in-panel">
+                        “Diana, contigo entendí que el amor maduro no busca prisa, sino elegirnos con calma y certeza cada día.”
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button id="nextQuoteBtn" type="button" class="px-6 py-3 rounded-full bg-burgundy hover:bg-wine text-ivory text-sm font-semibold shadow active:scale-95 transition">
+                        Siguiente frase ✨
+                    </button>
+                    <button id="copyQuoteBtn" type="button" class="px-5 py-3 rounded-full bg-obsidian hover:bg-[#1E1319] text-champagne border border-champagne/25 text-sm font-medium active:scale-95 transition">
+                        Copiar frase
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARTA DESPLEGABLE -->
+        <section id="carta" class="scroll-mt-20">
+            <div class="text-center mb-6 space-y-1">
+                <p class="text-[11px] uppercase tracking-[0.26em] text-champagne font-semibold">CARTA ÍNTIMA</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Para Ti, Diana</h2>
+            </div>
+
+            <div id="envelopeClosed" class="cursor-pointer bg-gradient-to-br from-velvet to-obsidian border border-champagne/25 hover:border-champagne/50 rounded-3xl p-8 sm:p-11 text-center shadow-2xl active:scale-[0.99] transition">
+                <div class="flex flex-col items-center space-y-4">
+                    <div class="w-14 h-14 rounded-full bg-burgundy text-champagne flex items-center justify-center font-editorial text-lg font-bold border border-champagne/50 shadow-lg">
+                        A&amp;D
+                    </div>
+                    <p class="font-editorial italic text-3xl text-ivory">De Alejo Muñoz para Diana</p>
+                    <span class="inline-block text-xs uppercase tracking-[0.2em] font-semibold text-champagne bg-obsidian/90 border border-champagne/30 px-5 py-2 rounded-full">
+                        Toca para abrir la carta
+                    </span>
+                </div>
+            </div>
+
+            <div id="letterOpened" class="hidden bg-[#F8F3EE] text-[#1D1418] rounded-3xl p-6 sm:p-10 shadow-2xl border border-champagne/50 fade-in-panel">
+                <div class="flex items-center justify-between border-b border-[#1D1418]/15 pb-4 mb-5">
+                    <span class="font-editorial italic text-2xl sm:text-3xl text-burgundy font-semibold">Querida Diana,</span>
+                    <button id="closeLetterBtn" type="button" class="text-xs font-semibold text-ivory bg-burgundy hover:bg-wine px-3.5 py-1.5 rounded-full">
+                        Cerrar ✕
+                    </button>
+                </div>
+
+                <div class="space-y-4 font-editorial text-lg sm:text-xl text-[#271B20] leading-relaxed">
+                    <p>
+                        Quería regalarte este espacio sencillo pero pensado con mucho cariño, para recordarte lo valiosa que eres y lo bien que me hace compartir nuestra historia.
+                    </p>
+                    <p>
+                        Contigo he encontrado complicidad, calma y motivos reales para sonreír. Cada conversación, cada plan y cada momento juntos tienen un lugar especial.
+                    </p>
+                    <p>
+                        Gracias por ser quien eres y por caminar a mi lado.
+                    </p>
+                </div>
+
+                <div class="mt-7 pt-4 border-t border-[#1D1418]/15 flex items-end justify-between">
+                    <div>
+                        <p class="text-[11px] text-[#6E5A62] uppercase tracking-widest">Con todo mi afecto,</p>
+                        <p class="font-editorial italic text-2xl text-burgundy font-bold mt-0.5">Alejo Muñoz</p>
+                    </div>
+                    <span class="text-burgundy text-xl">✦</span>
                 </div>
             </div>
         </section>
@@ -382,334 +386,409 @@
 
     <!-- PIE DE PÁGINA -->
     <footer class="relative z-10 mt-16 border-t border-champagne/15 py-8 px-4 text-center">
-        <p class="font-editorial italic text-xl text-champagne">Alejo Muñoz &amp; Diana</p>
-        <p class="text-[11px] text-mutedRose mt-1">Hecho con cariño para ti</p>
+        <p class="font-editorial italic text-2xl text-champagne">Alejo Muñoz &amp; Diana</p>
+        <p class="text-xs text-mutedRose mt-1">Edición íntima • Hecho con cariño</p>
     </footer>
 
-    <!-- LÓGICA JAVASCRIPT LIMPIA Y 100% FUNCIONAL -->
+    <!-- LÓGICA INTERACTIVA -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            /* 0. NOTIFICACIÓN TOAST Y ELEMENTOS FLOTANTES */
-            const toastEl = document.getElementById('toastNotification');
-            const toastText = document.getElementById('toastText');
-            const toastIcon = document.getElementById('toastIcon');
-            let toastTimer = null;
+            try {
+                /* 0. NOTIFICACIÓN TOAST Y DESTELLOS */
+                const toastEl = document.getElementById('toastNotification');
+                const toastText = document.getElementById('toastText');
+                const toastIcon = document.getElementById('toastIcon');
+                let toastTimer = null;
 
-            function showToast(message, icon = '✦') {
-                toastText.textContent = message;
-                toastIcon.textContent = icon;
-                toastEl.classList.remove('opacity-0', '-translate-y-3');
-                toastEl.classList.add('opacity-100', 'translate-y-0');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toastEl.classList.remove('opacity-100', 'translate-y-0');
-                    toastEl.classList.add('opacity-0', '-translate-y-3');
-                }, 2400);
-            }
-
-            // Símbolos románticos sutiles flotando (cantidad moderada para no recargar)
-            const ambientBg = document.getElementById('ambientBg');
-            const loveSymbols = ['💛', '✨', '🌹', '🌙', '💫', '♥'];
-            for (let i = 0; i < 12; i++) {
-                const item = document.createElement('span');
-                item.className = 'floating-love-item';
-                item.textContent = loveSymbols[i % loveSymbols.length];
-                item.style.fontSize = `${14 + Math.random() * 10}px`;
-                item.style.left = `${6 + Math.random() * 88}%`;
-                item.style.animationDuration = `${15 + Math.random() * 12}s`;
-                item.style.animationDelay = `${Math.random() * 10}s`;
-                ambientBg.appendChild(item);
-            }
-
-            function launchGoldSparks() {
-                const symbols = ['✦', '✧', '♥'];
-                for (let i = 0; i < 18; i++) {
-                    const spark = document.createElement('div');
-                    spark.className = 'confetti-spark text-champagne';
-                    spark.textContent = symbols[i % symbols.length];
-                    spark.style.fontSize = `${14 + Math.random() * 10}px`;
-                    spark.style.left = `${10 + Math.random() * 80}vw`;
-                    spark.style.top = '-15px';
-                    spark.style.animationDuration = `${1.8 + Math.random() * 1.1}s`;
-                    document.body.appendChild(spark);
-                    setTimeout(() => spark.remove(), 3000);
+                function showToast(message, icon = '✦') {
+                    toastText.textContent = message;
+                    toastIcon.textContent = icon;
+                    toastEl.classList.remove('opacity-0', '-translate-y-3');
+                    toastEl.classList.add('opacity-100', 'translate-y-0');
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(() => {
+                        toastEl.classList.remove('opacity-100', 'translate-y-0');
+                        toastEl.classList.add('opacity-0', '-translate-y-3');
+                    }, 2400);
                 }
-            }
 
-            /* 1. FRASES Y DEDICATORIAS */
-            const romanticQuotes = [
-                "Diana, contigo entendí que el amor maduro no busca perfección, sino elegirnos con calma y certeza cada día.",
-                "No me enamora solo tu sonrisa, sino la paz que siento cuando estamos juntos y el mundo deja de tener prisa.",
-                "Alejo y Diana: dos caminos que se encontraron en el momento justo para construir algo honesto y duradero.",
-                "Querer de verdad es admirar la esencia del otro y celebrar cada paso compartido.",
-                "En medio de cualquier rutina, conversar contigo sigue siendo mi parte favorita del día, Diana.",
-                "No te prometo días sin tormentas, pero sí mi mano firme y mi compañía sincera en cada una de ellas.",
-                "Contigo las cosas simples —un café, una charla larga, una mirada— cobran un sentido profundo.",
-                "Eres esa certeza tranquila que me recuerda lo afortunado que soy de coincidir contigo.",
-                "Gracias por ser refugio, inspiración y compañera de vida, Diana.",
-                "Seguir eligiéndote cada día es la decisión más natural y feliz de mi vida. Con amor, Alejo."
-            ];
-
-            let currentQuoteIndex = 0;
-            const quoteDisplay = document.getElementById('quoteDisplay');
-            const quoteCounter = document.getElementById('quoteCounter');
-            const nextQuoteBtn = document.getElementById('nextQuoteBtn');
-            const copyQuoteBtn = document.getElementById('copyQuoteBtn');
-
-            function updateQuoteUI() {
-                const text = romanticQuotes[currentQuoteIndex];
-                quoteDisplay.classList.remove('quote-animate');
-                void quoteDisplay.offsetWidth;
-                quoteDisplay.textContent = `“${text}”`;
-                quoteDisplay.classList.add('quote-animate');
-                const num = String(currentQuoteIndex + 1).padStart(2, '0');
-                const total = String(romanticQuotes.length).padStart(2, '0');
-                quoteCounter.textContent = `${num} / ${total}`;
-            }
-
-            nextQuoteBtn.addEventListener('click', () => {
-                currentQuoteIndex = (currentQuoteIndex + 1) % romanticQuotes.length;
-                updateQuoteUI();
-            });
-
-            copyQuoteBtn.addEventListener('click', () => {
-                const textToCopy = `“${romanticQuotes[currentQuoteIndex]}” — Alejo Muñoz & Diana`;
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(textToCopy).then(() => {
-                        showToast('Frase copiada', '✦');
-                    }).catch(() => fallbackCopy(textToCopy));
-                } else {
-                    fallbackCopy(textToCopy);
+                function launchGoldSparks() {
+                    const chars = ['✦', '✧', '♥'];
+                    for (let i = 0; i < 18; i++) {
+                        const spark = document.createElement('div');
+                        spark.className = 'confetti-spark text-champagne';
+                        spark.textContent = chars[i % chars.length];
+                        spark.style.fontSize = `${14 + Math.random() * 10}px`;
+                        spark.style.left = `${10 + Math.random() * 80}vw`;
+                        spark.style.top = '-15px';
+                        spark.style.animationDuration = `${1.8 + Math.random() * 1.1}s`;
+                        document.body.appendChild(spark);
+                        setTimeout(() => spark.remove(), 3000);
+                    }
                 }
-            });
 
-            function fallbackCopy(text) {
-                const tempInput = document.createElement('textarea');
-                tempInput.value = text;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-                showToast('Frase copiada', '✦');
-            }
+                /* 1. PESTAÑAS (1. VELADA | 2. DESTELLOS | 3. AFINIDAD) */
+                const tabs = document.querySelectorAll('.game-tab');
+                const panels = document.querySelectorAll('.game-panel');
+                let catchInterval = null;
 
-            updateQuoteUI();
-
-            /* 2. SOBRE DE CARTA */
-            const envelopeClosed = document.getElementById('envelopeClosed');
-            const letterOpened = document.getElementById('letterOpened');
-            const closeLetterBtn = document.getElementById('closeLetterBtn');
-
-            envelopeClosed.addEventListener('click', () => {
-                envelopeClosed.classList.add('hidden');
-                letterOpened.classList.remove('hidden');
-                launchGoldSparks();
-            });
-
-            closeLetterBtn.addEventListener('click', () => {
-                letterOpened.classList.add('hidden');
-                envelopeClosed.classList.remove('hidden');
-            });
-
-            /* 3. PESTAÑAS DE JUEGOS */
-            const gameTabs = document.querySelectorAll('.game-tab');
-            const gamePanels = document.querySelectorAll('.game-panel');
-
-            gameTabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    const target = tab.dataset.game;
-                    gameTabs.forEach(t => {
-                        t.classList.remove('bg-burgundy', 'text-champagneLight', 'border', 'border-champagne/35');
-                        t.classList.add('text-champagne/75');
+                function setActiveTab(tabName) {
+                    tabs.forEach(btn => {
+                        const isActive = btn.dataset.tab === tabName;
+                        btn.classList.toggle('bg-burgundy', isActive);
+                        btn.classList.toggle('text-ivory', isActive);
+                        btn.classList.toggle('shadow', isActive);
+                        btn.classList.toggle('font-semibold', isActive);
+                        btn.classList.toggle('text-mutedRose', !isActive);
+                        btn.classList.toggle('font-medium', !isActive);
                     });
-                    tab.classList.add('bg-burgundy', 'text-champagneLight', 'border', 'border-champagne/35');
-                    tab.classList.remove('text-champagne/75');
 
-                    gamePanels.forEach(p => p.classList.add('hidden'));
-                    document.getElementById(`panel-${target}`).classList.remove('hidden');
-                    if (target === 'wheel') drawWheel();
+                    panels.forEach(panel => {
+                        panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
+                    });
+
+                    if (tabName === 'velada') drawWheel();
+                    if (tabName === 'destellos') startCatchSpawner();
+                    else stopCatchSpawner();
+                }
+
+                tabs.forEach(btn => {
+                    btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
                 });
-            });
 
-            /* JUEGO 1: RULETA DE CITAS */
-            const wheelCanvas = document.getElementById('wheelCanvas');
-            const wCtx = wheelCanvas.getContext('2d');
-            const spinWheelBtn = document.getElementById('spinWheelBtn');
-            const wheelResultBox = document.getElementById('wheelResultBox');
-            const wheelResultText = document.getElementById('wheelResultText');
+                /* 2. JUEGO 1: RULETA DE NUESTRA PRÓXIMA CITA */
+                const wheelCanvas = document.getElementById('wheelCanvas');
+                const wCtx = wheelCanvas.getContext('2d');
+                const spinWheelBtn = document.getElementById('spinWheelBtn');
+                const wheelResultBox = document.getElementById('wheelResultBox');
+                const wheelResultText = document.getElementById('wheelResultText');
 
-            const wheelOptions = [
-                { label: 'Cena íntima 🕯️', color: '#162952', text: '#F7E5B8' },
-                { label: 'Copas & charla 🍷', color: '#0D1933', text: '#E6C27A' },
-                { label: 'Atardecer juntos 🌅', color: '#213B73', text: '#F7E5B8' },
-                { label: 'Masaje & relax ✨', color: '#E6C27A', text: '#070E1E' },
-                { label: 'Café y postre ☕', color: '#0D1933', text: '#F7E5B8' },
-                { label: 'Noche de peli 🎬', color: '#162952', text: '#E6C27A' }
-            ];
+                const wheelOptions = [
+                    { label: 'Cena íntima 🕯️', color: '#6E1E32', text: '#F8F3EE' },
+                    { label: 'Postre favorito 🍰', color: '#D4AF7A', text: '#160E12' },
+                    { label: 'Película largo 🎬', color: '#88263F', text: '#F8F3EE' },
+                    { label: 'Paseo al atardecer 🌅', color: '#22141B', text: '#D4AF7A' },
+                    { label: 'Café y charla ☕', color: '#6E1E32', text: '#F8F3EE' },
+                    { label: 'Copas & música 🍷', color: '#D4AF7A', text: '#160E12' }
+                ];
 
-            let currentWheelAngle = 0;
-            let isSpinning = false;
+                let currentAngle = 0;
+                let isSpinning = false;
 
-            function drawWheel() {
-                const cx = wheelCanvas.width / 2;
-                const cy = wheelCanvas.height / 2;
-                const radius = cx - 4;
-                const sliceAngle = (2 * Math.PI) / wheelOptions.length;
+                function drawWheel() {
+                    const cx = wheelCanvas.width / 2;
+                    const cy = wheelCanvas.height / 2;
+                    const radius = cx - 4;
+                    const slice = (2 * Math.PI) / wheelOptions.length;
 
-                wCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+                    wCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
 
-                wheelOptions.forEach((opt, i) => {
-                    const startAngle = currentWheelAngle + i * sliceAngle;
-                    const endAngle = startAngle + sliceAngle;
+                    wheelOptions.forEach((opt, i) => {
+                        const start = currentAngle + i * slice;
+                        const end = start + slice;
+
+                        wCtx.beginPath();
+                        wCtx.moveTo(cx, cy);
+                        wCtx.arc(cx, cy, radius, start, end);
+                        wCtx.closePath();
+                        wCtx.fillStyle = opt.color;
+                        wCtx.fill();
+                        wCtx.lineWidth = 1.5;
+                        wCtx.strokeStyle = 'rgba(212, 175, 122, 0.45)';
+                        wCtx.stroke();
+
+                        wCtx.save();
+                        wCtx.translate(cx, cy);
+                        wCtx.rotate(start + slice / 2);
+                        wCtx.textAlign = 'right';
+                        wCtx.fillStyle = opt.text;
+                        wCtx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+                        wCtx.fillText(opt.label, radius - 14, 4);
+                        wCtx.restore();
+                    });
 
                     wCtx.beginPath();
-                    wCtx.moveTo(cx, cy);
-                    wCtx.arc(cx, cy, radius, startAngle, endAngle);
-                    wCtx.closePath();
-                    wCtx.fillStyle = opt.color;
+                    wCtx.arc(cx, cy, 26, 0, 2 * Math.PI);
+                    wCtx.fillStyle = '#160E12';
                     wCtx.fill();
-                    wCtx.lineWidth = 1.5;
-                    wCtx.strokeStyle = 'rgba(230, 194, 122, 0.55)';
+                    wCtx.lineWidth = 2;
+                    wCtx.strokeStyle = '#D4AF7A';
                     wCtx.stroke();
 
-                    wCtx.save();
-                    wCtx.translate(cx, cy);
-                    wCtx.rotate(startAngle + sliceAngle / 2);
-                    wCtx.textAlign = 'right';
-                    wCtx.fillStyle = opt.text;
-                    wCtx.font = '600 13px "Plus Jakarta Sans", sans-serif';
-                    wCtx.fillText(opt.label, radius - 14, 4);
-                    wCtx.restore();
-                });
-
-                wCtx.beginPath();
-                wCtx.arc(cx, cy, 24, 0, 2 * Math.PI);
-                wCtx.fillStyle = '#070E1E';
-                wCtx.fill();
-                wCtx.lineWidth = 2;
-                wCtx.strokeStyle = '#E6C27A';
-                wCtx.stroke();
-
-                wCtx.font = '600 13px "Cormorant Garamond", serif';
-                wCtx.fillStyle = '#E6C27A';
-                wCtx.textAlign = 'center';
-                wCtx.textBaseline = 'middle';
-                wCtx.fillText('A&D', cx, cy + 1);
-            }
-
-            drawWheel();
-
-            spinWheelBtn.addEventListener('click', () => {
-                if (isSpinning) return;
-                isSpinning = true;
-                wheelResultBox.classList.add('hidden');
-
-                const spinDuration = 3400;
-                const extraRotations = (5 + Math.random() * 4) * 2 * Math.PI;
-                const startAngle = currentWheelAngle;
-                const startTime = performance.now();
-
-                function animateSpin(now) {
-                    const elapsed = now - startTime;
-                    const progress = Math.min(elapsed / spinDuration, 1);
-                    const easeOut = 1 - Math.pow(1 - progress, 3);
-                    currentWheelAngle = startAngle + extraRotations * easeOut;
-                    drawWheel();
-
-                    if (progress < 1) {
-                        requestAnimationFrame(animateSpin);
-                    } else {
-                        isSpinning = false;
-                        const sliceAngle = (2 * Math.PI) / wheelOptions.length;
-                        const normalizedAngle = (1.5 * Math.PI - (currentWheelAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-                        const winningIndex = Math.floor(normalizedAngle / sliceAngle) % wheelOptions.length;
-                        wheelResultText.textContent = wheelOptions[winningIndex].label;
-                        wheelResultBox.classList.remove('hidden');
-                        launchGoldSparks();
-                    }
+                    wCtx.font = '600 13px "Cormorant Garamond", serif';
+                    wCtx.fillStyle = '#D4AF7A';
+                    wCtx.textAlign = 'center';
+                    wCtx.textBaseline = 'middle';
+                    wCtx.fillText('A&D', cx, cy + 1);
                 }
-                requestAnimationFrame(animateSpin);
-            });
 
-            /* JUEGO 2: MEMORIA DE AFINIDAD */
-            const memoryGrid = document.getElementById('memoryGrid');
-            const memoryMovesEl = document.getElementById('memoryMoves');
-            const resetMemoryBtn = document.getElementById('resetMemoryBtn');
-            const memoryWinBanner = document.getElementById('memoryWinBanner');
-            const finalMovesText = document.getElementById('finalMovesText');
+                drawWheel();
 
-            const pairSymbols = ['🍷', '🕯️', '🌹', '🗝️', '🌙', '☕'];
-            let flippedCards = [];
-            let matchedPairs = 0;
-            let movesCount = 0;
-            let lockBoard = false;
+                spinWheelBtn.addEventListener('click', () => {
+                    if (isSpinning) return;
+                    isSpinning = true;
+                    wheelResultBox.classList.add('hidden');
 
-            function initMemoryGame() {
-                memoryGrid.innerHTML = '';
-                flippedCards = [];
-                matchedPairs = 0;
-                movesCount = 0;
-                lockBoard = false;
-                memoryMovesEl.textContent = '0';
-                memoryWinBanner.classList.add('hidden');
+                    const duration = 3400;
+                    const extraTurns = (5 + Math.random() * 4) * 2 * Math.PI;
+                    const startAngle = currentAngle;
+                    const startTime = performance.now();
 
-                const deck = [...pairSymbols, ...pairSymbols].sort(() => Math.random() - 0.5);
+                    function step(now) {
+                        const t = Math.min((now - startTime) / duration, 1);
+                        const eased = 1 - Math.pow(1 - t, 3);
+                        currentAngle = startAngle + extraTurns * eased;
+                        drawWheel();
 
-                deck.forEach((symbol) => {
-                    const card = document.createElement('div');
-                    card.className = 'memory-card h-24 sm:h-28';
-                    card.dataset.symbol = symbol;
-                    card.innerHTML = `
-                        <div class="memory-inner shadow-lg rounded-2xl">
-                            <div class="memory-front bg-gradient-to-br from-burgundy to-obsidian text-champagne border border-champagne/45 text-lg font-editorial tracking-wider">
-                                A&amp;D
-                            </div>
-                            <div class="memory-back bg-obsidian border border-champagne/65 text-3xl">
-                                ${symbol}
-                            </div>
-                        </div>
-                    `;
-                    card.addEventListener('click', () => handleCardFlip(card));
-                    memoryGrid.appendChild(card);
-                });
-            }
-
-            function handleCardFlip(card) {
-                if (lockBoard || card.classList.contains('flipped') || card.classList.contains('matched')) return;
-
-                card.classList.add('flipped');
-                flippedCards.push(card);
-
-                if (flippedCards.length === 2) {
-                    movesCount++;
-                    memoryMovesEl.textContent = movesCount;
-                    const [first, second] = flippedCards;
-
-                    if (first.dataset.symbol === second.dataset.symbol) {
-                        first.classList.add('matched');
-                        second.classList.add('matched');
-                        flippedCards = [];
-                        matchedPairs++;
-
-                        if (matchedPairs === pairSymbols.length) {
-                            finalMovesText.textContent = movesCount;
-                            memoryWinBanner.classList.remove('hidden');
+                        if (t < 1) {
+                            requestAnimationFrame(step);
+                        } else {
+                            isSpinning = false;
+                            const slice = (2 * Math.PI) / wheelOptions.length;
+                            const pointerAngle = (1.5 * Math.PI - (currentAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+                            const idx = Math.floor(pointerAngle / slice) % wheelOptions.length;
+                            wheelResultText.textContent = wheelOptions[idx].label;
+                            wheelResultBox.classList.remove('hidden');
                             launchGoldSparks();
                         }
-                    } else {
-                        lockBoard = true;
-                        setTimeout(() => {
-                            first.classList.remove('flipped');
-                            second.classList.remove('flipped');
-                            flippedCards = [];
-                            lockBoard = false;
-                        }, 700);
+                    }
+                    requestAnimationFrame(step);
+                });
+
+                /* 3. JUEGO 2: ATRAPA LOS DESTELLOS */
+                const catchArena = document.getElementById('catchArena');
+                const catchBasket = document.getElementById('catchBasket');
+                const catchScoreEl = document.getElementById('catchScore');
+                const restartCatchBtn = document.getElementById('restartCatchBtn');
+                const catchBonusBanner = document.getElementById('catchBonusBanner');
+
+                let catchScore = 0;
+                let basketX = 50;
+                let bonusUnlocked = false;
+
+                function setBasketPos(clientX) {
+                    const rect = catchArena.getBoundingClientRect();
+                    if (!rect.width) return;
+                    const relX = clientX - rect.left;
+                    const pct = Math.max(12, Math.min(88, (relX / rect.width) * 100));
+                    basketX = pct;
+                    catchBasket.style.left = `${basketX}%`;
+                }
+
+                catchArena.addEventListener('mousemove', (e) => setBasketPos(e.clientX));
+                catchArena.addEventListener('touchmove', (e) => {
+                    if (e.touches.length > 0) setBasketPos(e.touches[0].clientX);
+                }, { passive: true });
+
+                function spawnSparkItem() {
+                    if (document.getElementById('panel-destellos').classList.contains('hidden')) return;
+                    const item = document.createElement('div');
+                    const isSpecial = Math.random() > 0.72;
+                    item.textContent = isSpecial ? '💛' : '✦';
+                    item.className = `absolute -top-7 text-xl sm:text-2xl pointer-events-none ${isSpecial ? 'text-champagne' : 'text-ivory'}`;
+                    const startX = 10 + Math.random() * 80;
+                    item.style.left = `${startX}%`;
+                    catchArena.appendChild(item);
+
+                    const fallDuration = 2200 + Math.random() * 900;
+                    const startTime = performance.now();
+                    const points = isSpecial ? 20 : 10;
+
+                    function fall(now) {
+                        if (!item.isConnected) return;
+                        const progress = (now - startTime) / fallDuration;
+                        const arenaHeight = catchArena.clientHeight;
+                        const yPos = -28 + progress * (arenaHeight + 20);
+                        item.style.transform = `translateY(${yPos}px)`;
+
+                        const basketTop = arenaHeight - 52;
+                        const basketBottom = arenaHeight - 10;
+                        if (yPos >= basketTop && yPos <= basketBottom && Math.abs(startX - basketX) < 14) {
+                            item.remove();
+                            catchScore += points;
+                            catchScoreEl.textContent = catchScore;
+                            if (catchScore >= 100 && !bonusUnlocked) {
+                                bonusUnlocked = true;
+                                catchBonusBanner.classList.remove('hidden');
+                                launchGoldSparks();
+                            }
+                            return;
+                        }
+
+                        if (progress < 1) requestAnimationFrame(fall);
+                        else item.remove();
+                    }
+                    requestAnimationFrame(fall);
+                }
+
+                function startCatchSpawner() {
+                    stopCatchSpawner();
+                    catchInterval = setInterval(spawnSparkItem, 760);
+                }
+
+                function stopCatchSpawner() {
+                    if (catchInterval) {
+                        clearInterval(catchInterval);
+                        catchInterval = null;
                     }
                 }
-            }
 
-            resetMemoryBtn.addEventListener('click', initMemoryGame);
-            initMemoryGame();
+                restartCatchBtn.addEventListener('click', () => {
+                    catchScore = 0;
+                    bonusUnlocked = false;
+                    catchScoreEl.textContent = '0';
+                    catchBonusBanner.classList.add('hidden');
+                    catchArena.querySelectorAll('div:not(#catchBasket)').forEach(el => el.remove());
+                });
+
+                /* 4. JUEGO 3: MEMORIA DE AFINIDAD */
+                const memoryGrid = document.getElementById('memoryGrid');
+                const memoryMovesEl = document.getElementById('memoryMoves');
+                const resetMemoryBtn = document.getElementById('resetMemoryBtn');
+                const memoryWinBanner = document.getElementById('memoryWinBanner');
+                const finalMovesText = document.getElementById('finalMovesText');
+
+                const symbols = ['🍷', '🕯️', '🌹', '🗝️', '🌙', '☕'];
+                let flipped = [];
+                let matched = 0;
+                let moves = 0;
+                let locked = false;
+
+                function handleFlip(card) {
+                    if (locked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+                    card.classList.add('flipped');
+                    flipped.push(card);
+
+                    if (flipped.length === 2) {
+                        moves++;
+                        memoryMovesEl.textContent = moves;
+                        const [a, b] = flipped;
+
+                        if (a.dataset.symbol === b.dataset.symbol) {
+                            a.classList.add('matched');
+                            b.classList.add('matched');
+                            flipped = [];
+                            matched++;
+                            if (matched === symbols.length) {
+                                finalMovesText.textContent = moves;
+                                memoryWinBanner.classList.remove('hidden');
+                                launchGoldSparks();
+                            }
+                        } else {
+                            locked = true;
+                            setTimeout(() => {
+                                a.classList.remove('flipped');
+                                b.classList.remove('flipped');
+                                flipped = [];
+                                locked = false;
+                            }, 700);
+                        }
+                    }
+                }
+
+                function initMemory() {
+                    memoryGrid.innerHTML = '';
+                    flipped = [];
+                    matched = 0;
+                    moves = 0;
+                    locked = false;
+                    memoryMovesEl.textContent = '0';
+                    memoryWinBanner.classList.add('hidden');
+
+                    const deck = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+                    deck.forEach(sym => {
+                        const card = document.createElement('div');
+                        card.className = 'memory-card h-24 sm:h-28';
+                        card.dataset.symbol = sym;
+                        card.innerHTML = `
+                            <div class="memory-inner shadow-lg rounded-2xl">
+                                <div class="memory-front bg-gradient-to-br from-burgundy to-obsidian text-champagne border border-champagne/30 text-lg font-editorial tracking-wider">
+                                    A&amp;D
+                                </div>
+                                <div class="memory-back bg-velvet border border-champagne/50 text-3xl">
+                                    ${sym}
+                                </div>
+                            </div>
+                        `;
+                        card.addEventListener('click', () => handleFlip(card));
+                        memoryGrid.appendChild(card);
+                    });
+                }
+
+                resetMemoryBtn.addEventListener('click', initMemory);
+                initMemory();
+
+                /* 5. FRASES Y CARTA */
+                const quotes = [
+                    "Diana, contigo entendí que el amor maduro no busca prisa, sino elegirnos con calma y certeza cada día.",
+                    "No es solo tu sonrisa lo que me conquista, sino la paz que siento cuando estamos juntos.",
+                    "Alejo y Diana: dos caminos que coincidieron para construir algo sincero y duradero.",
+                    "En medio de cualquier día común, conversar contigo sigue siendo mi parte favorita.",
+                    "Contigo las cosas simples cobran un sentido profundo y verdadero.",
+                    "Admiro tu forma de ver la vida y la calidez con la que haces sentir hogar.",
+                    "No te prometo días sin retos, pero sí compañía firme y cariño honesto en cada uno.",
+                    "Eres esa certeza tranquila que me recuerda lo afortunado que soy de conocerte.",
+                    "Gracias por tu tiempo, tu escucha y por hacer que cada encuentro valga la pena, Diana.",
+                    "Seguir eligiéndote cada día es una decisión natural y feliz. Con cariño, Alejo."
+                ];
+
+                let quoteIdx = 0;
+                const quoteDisplay = document.getElementById('quoteDisplay');
+                const quoteCounter = document.getElementById('quoteCounter');
+                const nextQuoteBtn = document.getElementById('nextQuoteBtn');
+                const copyQuoteBtn = document.getElementById('copyQuoteBtn');
+
+                function renderQuote() {
+                    quoteDisplay.classList.remove('fade-in-panel');
+                    void quoteDisplay.offsetWidth;
+                    quoteDisplay.textContent = `“${quotes[quoteIdx]}”`;
+                    quoteDisplay.classList.add('fade-in-panel');
+                    quoteCounter.textContent = `${String(quoteIdx + 1).padStart(2, '0')} / ${String(quotes.length).padStart(2, '0')}`;
+                }
+
+                nextQuoteBtn.addEventListener('click', () => {
+                    quoteIdx = (quoteIdx + 1) % quotes.length;
+                    renderQuote();
+                });
+
+                function copyFallback(text) {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast('Frase copiada al portapapeles', '✦');
+                }
+
+                copyQuoteBtn.addEventListener('click', () => {
+                    const msg = `“${quotes[quoteIdx]}” — Alejo Muñoz & Diana`;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(msg).then(() => showToast('Frase copiada al portapapeles', '✦')).catch(() => copyFallback(msg));
+                    } else {
+                        copyFallback(msg);
+                    }
+                });
+
+                renderQuote();
+
+                const envelopeClosed = document.getElementById('envelopeClosed');
+                const letterOpened = document.getElementById('letterOpened');
+                const closeLetterBtn = document.getElementById('closeLetterBtn');
+
+                envelopeClosed.addEventListener('click', () => {
+                    envelopeClosed.classList.add('hidden');
+                    letterOpened.classList.remove('hidden');
+                    launchGoldSparks();
+                });
+
+                closeLetterBtn.addEventListener('click', () => {
+                    letterOpened.classList.add('hidden');
+                    envelopeClosed.classList.remove('hidden');
+                });
+            } catch (err) {
+                console.error('Error al iniciar la aplicación:', err);
+            }
         });
     </script>
 </body>
